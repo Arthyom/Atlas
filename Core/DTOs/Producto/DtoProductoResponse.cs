@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Core.DTOs.Base;
+using Core.DTOs.Modelo;
 using Microsoft.EntityFrameworkCore;
 
 namespace Core.DTOs;
@@ -42,9 +43,13 @@ public class DtoProductoResponse : AtlasBaseDto
 
     public string CategoriaColor{ get; set; } = null!;
 
+    // public string? Etiquetas{ get; set; }
+
     public int Cantidad {get;set;} 
 
 
 
     public IEnumerable<string>? imagenes { get; set; }
+
+    public IEnumerable<DtoModeloResponse>? modelos { get; set; }
 }

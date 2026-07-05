@@ -16,7 +16,17 @@ public partial class AtlasDbContext : DbContext
         : base(options)
     {
     }
+
+    public virtual DbSet<Etiqueta> Etiqueta { get; set; }
+
+
     public virtual DbSet<Guide> Guide { get; set; }
+
+    public virtual DbSet<Modelo> Modelo { get; set; }
+
+    public virtual DbSet<ImagenModelo> ImagenModelo { get; set; }
+
+
 
     public virtual DbSet<ProductoOrder> ProductoOrder { get; set; }
 

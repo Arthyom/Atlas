@@ -1,3 +1,5 @@
+import { IDtoModelo } from "@/Models/DTOs/IDtoModelo";
+
 export  interface IDtoProducto{
     
         id: number;
@@ -21,7 +23,11 @@ export  interface IDtoProducto{
 
         imagenes?: string[];
 
+        modelos?: IDtoModelo[];
+
         cantidad: number;
+
+        etiquetas? : string;
 }
 
 

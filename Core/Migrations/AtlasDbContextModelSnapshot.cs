@@ -90,6 +90,9 @@ namespace Core.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("resourceName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id")
                         .HasName("Imagen_PK");
 
@@ -179,9 +182,14 @@ namespace Core.Migrations
 
                     b.Property<string>("Descripcion")
                         .IsRequired()
-                        .HasMaxLength(100)
+                        .HasMaxLength(1000)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<string>("Etiquetas")
+                        .HasMaxLength(10000)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
 
                     b.Property<byte>("Existencia")
                         .HasColumnType("tinyint");
@@ -547,6 +555,62 @@ namespace Core.Migrations
                     b.ToTable("Envio");
                 });
 
+            modelBuilder.Entity("Core.Models.Entities.Etiqueta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<int?>("EtiquetaId")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("Existencia")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("ExistenciaMaxima")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("ExistenciaMinima")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int>("ModeloId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal>("PrecioMayoreo")
+                        .HasColumnType("decimal(38, 0)");
+
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasColumnType("decimal(38, 0)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EtiquetaId");
+
+                    b.HasIndex("ModeloId");
+
+                    b.ToTable("Etiqueta");
+                });
+
             modelBuilder.Entity("Core.Models.Entities.Guide", b =>
                 {
                     b.Property<int>("Id")
@@ -581,6 +645,106 @@ namespace Core.Migrations
                     b.HasIndex("OrderId");
 
                     b.ToTable("Guide");
+                });
+
+            modelBuilder.Entity("Core.Models.Entities.ImagenModelo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ImagenId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ModeloId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ImagenId");
+
+                    b.HasIndex("ModeloId");
+
+                    b.ToTable("ImagenModelo");
+                });
+
+            modelBuilder.Entity("Core.Models.Entities.Modelo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Color")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<byte>("Existencia")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("ExistenciaMaxima")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("ExistenciaMinima")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Genero")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal>("PrecioMayoreo")
+                        .HasColumnType("decimal(38, 0)");
+
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasColumnType("decimal(38, 0)");
+
+                    b.Property<int>("ProductoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Slug")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Talla")
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductoId");
+
+                    b.ToTable("Modelo");
                 });
 
             modelBuilder.Entity("Core.Models.Entities.Order", b =>
@@ -929,6 +1093,21 @@ namespace Core.Migrations
                     b.Navigation("Paquete");
                 });
 
+            modelBuilder.Entity("Core.Models.Entities.Etiqueta", b =>
+                {
+                    b.HasOne("Core.Models.Entities.Etiqueta", null)
+                        .WithMany("EtiquetasRelacionadas")
+                        .HasForeignKey("EtiquetaId");
+
+                    b.HasOne("Core.Models.Entities.Modelo", "Modelo")
+                        .WithMany("Etiquetas")
+                        .HasForeignKey("ModeloId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Modelo");
+                });
+
             modelBuilder.Entity("Core.Models.Entities.Guide", b =>
                 {
                     b.HasOne("Core.Models.Entities.Order", "Order")
@@ -936,6 +1115,36 @@ namespace Core.Migrations
                         .HasForeignKey("OrderId");
 
                     b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("Core.Models.Entities.ImagenModelo", b =>
+                {
+                    b.HasOne("Atlas.Core.Entities.Imagen", "Imagen")
+                        .WithMany()
+                        .HasForeignKey("ImagenId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Core.Models.Entities.Modelo", "Modelo")
+                        .WithMany("ImagenModelos")
+                        .HasForeignKey("ModeloId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Imagen");
+
+                    b.Navigation("Modelo");
+                });
+
+            modelBuilder.Entity("Core.Models.Entities.Modelo", b =>
+                {
+                    b.HasOne("Atlas.Core.Entities.Producto", "Producto")
+                        .WithMany("Modelos")
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Producto");
                 });
 
             modelBuilder.Entity("Core.Models.Entities.Order", b =>
@@ -1019,6 +1228,8 @@ namespace Core.Migrations
                 {
                     b.Navigation("ImagenProductos");
 
+                    b.Navigation("Modelos");
+
                     b.Navigation("ProductoOrder");
 
                     b.Navigation("ProductoVenta");
@@ -1035,6 +1246,18 @@ namespace Core.Migrations
                 {
                     b.Navigation("Order")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Core.Models.Entities.Etiqueta", b =>
+                {
+                    b.Navigation("EtiquetasRelacionadas");
+                });
+
+            modelBuilder.Entity("Core.Models.Entities.Modelo", b =>
+                {
+                    b.Navigation("Etiquetas");
+
+                    b.Navigation("ImagenModelos");
                 });
 
             modelBuilder.Entity("Core.Models.Entities.Order", b =>
